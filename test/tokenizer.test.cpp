@@ -1,4 +1,4 @@
-#include "../src/tokenizer.cpp"
+#include "../include/tokenizer.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -45,7 +45,6 @@ int main() {
           test_results[i] = false;
           break;
         }
-        std::cout << t;
         if (expected_tokens[i][j] != tokens[i][j]) {
           test_results[i] = false;
           break;
@@ -61,7 +60,8 @@ int main() {
     if (test_results[i]) {
       std::cout << "[" << i + 1 << "] " << "\x1B[32mSuccess\033[0m";
     } else {
-      std::cout << "[" << i + 1 << "] " << "\x1B[91mFailed :\033[0m\nExpected : \n";
+      std::cout << "[" << i + 1 << "] "
+                << "\x1B[91mFailed :\033[0m\nExpected : \n";
       for (int j = 0; j < expected_tokens[i].size(); j++) {
         std::cout << expected_tokens[i][j] << "\n";
       }
