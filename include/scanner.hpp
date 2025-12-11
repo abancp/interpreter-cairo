@@ -1,15 +1,18 @@
 #pragma once
 #include <string>
-#include <vector>
 #include <variant>
+#include <vector>
 
 enum TokenTypes {
-  KEYWORD,
+  // keywords
+  CANVAS,
+  LINE,
+
   IDENTIFIER,
+
   INTEGER_LITERAL,
   FLOAT_LITERAL,
-  OPERATOR,
-  PUNCTUATOR,
+
   UNKNOWN,
 };
 

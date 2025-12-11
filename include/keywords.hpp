@@ -1,7 +1,8 @@
 #pragma once
+#include "scanner.hpp"
 #include <bits/stdc++.h>
 #include <string>
-#include <unordered_set>
+#include <unordered_map>
 
-std::vector<std::string> keywords = {"canvas", "line"};
-std::unordered_set<std::string> keywords_map(keywords.begin(), keywords.end());
+const std::unordered_map<std::string, TokenTypes> KEYWORDS = {
+    {"canvas", CANVAS}, {"line", LINE}};

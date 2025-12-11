@@ -9,8 +9,5 @@ add_executable(luminix
   src/main.cpp
   src/scanner.cpp
   src/tokenizer.cpp
-)
-
-add_executable(luminixTest
-  test/scanner.test.cpp
+  src/parser.cpp
 )

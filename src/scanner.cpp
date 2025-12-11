@@ -12,12 +12,15 @@ bool isNumber(std::string str) {
 }
 
 TokenTypes classifyTokenType(std::string token) {
-  if (keywords_map.count(token)) {
-    return KEYWORD;
+  auto it = KEYWORDS.find(token);
+  if (it != KEYWORDS.end()) {
+    return it->second;
   }
+
   if (isNumber(token)) {
     return INTEGER_LITERAL;
   }
+
   return UNKNOWN;
 }
 

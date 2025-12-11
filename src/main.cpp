@@ -1,3 +1,4 @@
+#include "../include/parser.hpp"
 #include "../include/scanner.hpp"
 #include "../include/tokenizer.hpp"
 #include <fstream>
@@ -29,6 +30,8 @@ int main(int argc, char *argv[]) {
       std::cout << "\nLexeme  : " << scanned_tokens[i].lexeme;
       std::cout << "\nLiteral : " << scanned_tokens[i].literal;
     }
+
+    parse(scanned_tokens);
   }
 
   return 0;
