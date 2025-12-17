@@ -1,3 +1,4 @@
+#include "../include/interpreter.hpp"
 #include "../include/parser.hpp"
 #include "../include/scanner.hpp"
 #include "../include/tokenizer.hpp"
@@ -16,6 +17,8 @@ int main(int argc, char *argv[]) {
   std::ifstream infile(argv[1]);
   std::string line;
 
+  Interpreter interp;
+
   while (std::getline(infile, line)) {
 
     std::vector<std::string> tokens;
@@ -25,13 +28,11 @@ int main(int argc, char *argv[]) {
 
     scan(scanned_tokens, tokens);
 
-    for (int i = 0; i < scanned_tokens.size(); i++) {
-      std::cout << "\n\nType    : " << scanned_tokens[i].type;
-      std::cout << "\nLexeme  : " << scanned_tokens[i].lexeme;
-      std::cout << "\nLiteral : " << scanned_tokens[i].literal;
-    }
+    std::unique_ptr<Stmt> ast = parse(scanned_tokens);
 
-    parse(scanned_tokens);
+    execute(&interp, ast.get());
+
+    interp.save("output.png");
   }
 
   return 0;

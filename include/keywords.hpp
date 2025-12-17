@@ -5,4 +5,4 @@
 #include <unordered_map>
 
 const std::unordered_map<std::string, TokenTypes> KEYWORDS = {
-    {"canvas", CANVAS}, {"line", LINE}};
+    {"canvas", CANVAS}, {"line", LINE}, {"circle", CIRCLE}};

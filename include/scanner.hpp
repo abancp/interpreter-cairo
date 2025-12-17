@@ -7,6 +7,7 @@ enum TokenTypes {
   // keywords
   CANVAS,
   LINE,
+  CIRCLE,
 
   IDENTIFIER,
 

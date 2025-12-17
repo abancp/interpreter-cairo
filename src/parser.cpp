@@ -30,10 +30,17 @@ std::unique_ptr<Stmt> parseLine(const std::vector<Token> &tokens) {
                                     asInt(tokens[3]), asInt(tokens[4]));
 }
 
+std::unique_ptr<Stmt> parseCircle(const std::vector<Token> &tokens) {
+  satisfyParams(tokens, 4);
+  return std::make_unique<CircleStmt>(asInt(tokens[1]), asInt(tokens[2]),
+                                      asInt(tokens[3]));
+}
+
 // fast parsers lookup table
 std::unordered_map<TokenTypes,
                    std::unique_ptr<Stmt> (*)(const std::vector<Token> &)>
-    parseTable = {{CANVAS, parseCanvas}, {LINE, parseLine}
+    parseTable = {
+        {CANVAS, parseCanvas}, {LINE, parseLine}, {CIRCLE, parseCircle}
 
 };
 
