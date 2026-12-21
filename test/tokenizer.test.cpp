@@ -4,7 +4,7 @@
 #include <vector>
 #define NO_TESTS 7
 
-int main() {
+void test_tokenizer() {
   std::string test_texts[] = {
       "canvas 1000 100 line 100 10 203 23 circle 12 238 23",
       "canvas 1000 100 line 100 10 203 23 circle 12 238 23",
@@ -28,7 +28,7 @@ int main() {
        "12", "238", "23"},
       {"canvas", "1000", "100", "line", "100", "10", "203", "23", "circle",
        "12", "238", "23"},
-      {"canvas", "1000", "100", "line", "1r00", "10", "203", "23", "circle",
+      {"canvas", "1000", "100", "line", "100", "10", "203", "23", "circle",
        "12", "238", "23"},
   };
 

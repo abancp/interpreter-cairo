@@ -1,9 +1,10 @@
 #pragma once
 #include "scanner.hpp"
 #include <memory>
+#include <string>
 #include <vector>
 
-enum StmtTypes { CANVAS_STMT, LINE_STMT, CIRCLE_STMT };
+enum StmtTypes { CANVAS_STMT, LINE_STMT, CIRCLE_STMT, COLOR_STMT };
 
 class Stmt {
 public:
@@ -37,5 +38,11 @@ public:
       : Stmt(StmtTypes::CIRCLE_STMT), x(a), y(b), rad(c) {}
 };
 
-std::unique_ptr<Stmt>
-parse(std::vector<Token> &tokens);
+class ColorStmt : public Stmt {
+public:
+  std::string color;
+
+  ColorStmt(std::string c) : Stmt(StmtTypes::COLOR_STMT), color(c) {}
+};
+
+std::unique_ptr<Stmt> parse(std::vector<Token> &tokens);

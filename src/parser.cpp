@@ -36,13 +36,18 @@ std::unique_ptr<Stmt> parseCircle(const std::vector<Token> &tokens) {
                                       asInt(tokens[3]));
 }
 
+std::unique_ptr<Stmt> parseColor(const std::vector<Token> &tokens) {
+  satisfyParams(tokens, 2);
+  return std::make_unique<ColorStmt>(tokens[1].lexeme);
+}
+
 // fast parsers lookup table
 std::unordered_map<TokenTypes,
                    std::unique_ptr<Stmt> (*)(const std::vector<Token> &)>
-    parseTable = {
-        {CANVAS, parseCanvas}, {LINE, parseLine}, {CIRCLE, parseCircle}
-
-};
+    parseTable = {{CANVAS, parseCanvas},
+                  {LINE, parseLine},
+                  {CIRCLE, parseCircle},
+                  {COLOR, parseColor}};
 
 // final parse function
 std::unique_ptr<Stmt> parse(std::vector<Token> &tokens) {

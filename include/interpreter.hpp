@@ -16,7 +16,8 @@ public:
   std::unordered_map<StmtTypes, void (*)(Interpreter *, Stmt *)> execFnTable = {
       {CANVAS_STMT, execCanvas},
       {LINE_STMT, execLine},
-      {CIRCLE_STMT, execCircle}};
+      {CIRCLE_STMT, execCircle},
+      {COLOR_STMT, execColor}};
 
   void execute(Stmt *stmt) {
     if (execFnTable.find(stmt->type) == execFnTable.end()) {
@@ -36,13 +37,12 @@ public:
     interp->surface =
         cairo_image_surface_create(CAIRO_FORMAT_ARGB32, s->w, s->h);
     interp->cr = cairo_create(interp->surface);
-    cairo_set_source_rgb(interp->cr, 0, 0, 0);
+    cairo_set_source_rgb(interp->cr, 1, 1, 1);
     cairo_paint(interp->cr);
   }
 
   static void execLine(Interpreter *interp, Stmt *stmt) {
     auto s = static_cast<LineStmt *>(stmt);
-    cairo_set_source_rgb(interp->cr, 1, 0, 0);
     cairo_move_to(interp->cr, s->x1, s->y1);
     cairo_line_to(interp->cr, s->x2, s->y2);
     cairo_stroke(interp->cr);
@@ -50,9 +50,19 @@ public:
 
   static void execCircle(Interpreter *interp, Stmt *stmt) {
     auto s = static_cast<CircleStmt *>(stmt);
-    cairo_set_source_rgb(interp->cr, 1, 0, 0);
     cairo_arc(interp->cr, s->x, s->y, s->rad, 0, 2 * M_PI);
     cairo_stroke(interp->cr);
+  }
+
+  static void execColor(Interpreter *interp, Stmt *stmt) {
+    auto s = static_cast<ColorStmt *>(stmt);
+    if (s->color == "blue") {
+      cairo_set_source_rgb(interp->cr, 0, 0, 1);
+    } else if (s->color == "red") {
+      cairo_set_source_rgb(interp->cr, 1, 0, 0);
+    } else if (s->color == "green") {
+      cairo_set_source_rgb(interp->cr, 0, 1, 0);
+    }
   }
 };
 

@@ -8,6 +8,7 @@ enum TokenTypes {
   CANVAS,
   LINE,
   CIRCLE,
+  COLOR,
 
   IDENTIFIER,
 
